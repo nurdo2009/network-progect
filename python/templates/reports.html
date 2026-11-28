@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Reports · NetScope{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACTIVITY & EXPORT</p><h1>Reports</h1><p class="muted">Review packet and alert history, then export a bounded time range.</p></div><span id="report-mode" class="mode-badge">ACTIVE MODE</span></div>
+<div id="runtime-error" class="notice notice-error hidden"></div>
+<section class="panel report-panel">
+  <div class="panel-heading"><div><h2>Export Activity</h2><p>Exports include packet metadata and alert history. Payload data is never present.</p></div></div>
+  <form id="report-form" class="report-form">
+    <label class="field-label">DATA MODE<select name="mode"><option value="DEMO">DEMO</option><option value="LIVE">LIVE</option></select></label>
+    <label class="field-label">FROM DATE<input name="start" type="date"></label>
+    <label class="field-label">TO DATE<input name="end" type="date"></label>
+    <label class="field-label">FORMAT<select name="format"><option value="csv">CSV</option><option value="json">JSON</option></select></label>
+    <button class="button button-primary" type="submit">↓ Export report</button>
+  </form>
+  <div id="report-summary" class="report-summary">Select a date range and format to download packet and alert records.</div>
+</section>
+<section class="panel report-info">
+  <div class="panel-heading"><div><h2>Report Contents</h2><p>Data is read from the selected mode only.</p></div></div>
+  <div class="report-columns"><div><span class="stat-icon cyan">⌁</span><div><strong>Packet history</strong><p>Timestamp, IPs, ports, protocol, packet size, direction, DNS query metadata.</p></div></div><div><span class="stat-icon red">◇</span><div><strong>Security alerts</strong><p>Severity, rule, source address, and event description.</p></div></div></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reports.js') }}" defer></script>{% endblock %}

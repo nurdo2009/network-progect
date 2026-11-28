@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Network Traffic Analyzer{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard.index') }}">
+        <span class="brand-mark">N</span>
+        <span>NET<span class="brand-light">SCOPE</span><small>TRAFFIC ANALYZER</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="{{ url_for('dashboard.index') }}" class="{% if request.endpoint == 'dashboard.index' %}active{% endif %}"><span>◫</span> Dashboard</a>
+        <a href="{{ url_for('traffic.traffic_page') }}" class="{% if request.endpoint == 'traffic.traffic_page' %}active{% endif %}"><span>⌁</span> Packet Analyzer</a>
+        <a href="{{ url_for('security.security_page') }}" class="{% if request.endpoint == 'security.security_page' %}active{% endif %}"><span>◇</span> Security Alerts</a>
+        <a href="{{ url_for('reports.reports_page') }}" class="{% if request.endpoint == 'reports.reports_page' %}active{% endif %}"><span>▤</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><div><strong>Local-only analysis</strong><small>Metadata only · no payload storage</small></div></div>
+        <span class="sidebar-version">NETWORK ANALYZER · 1.0</span>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">NET<span>SCOPE</span></div>
+        <div class="topbar-right">
+          <span id="connection-indicator" class="connection-indicator"><i></i><span>CONNECTING</span></span>
+          <span id="mode-badge" class="mode-badge demo">DEMO MODE</span>
+          <span class="avatar" aria-label="Local user">NS</span>
+        </div>
+      </header>
+      <section class="page-content">
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

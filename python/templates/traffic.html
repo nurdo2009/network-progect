@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Packet Analyzer · NetScope{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">PACKET INSPECTION</p><h1>Packet Analyzer</h1><p class="muted">Capture and filter network packet metadata. Payloads are never stored.</p></div>
+  <div class="capture-actions"><span id="capture-state" class="state-pill stopped">● STOPPED</span><button id="start-capture" class="button button-primary">▶ Start Capture</button><button id="stop-capture" class="button button-danger" disabled>■ Stop</button></div>
+</div>
+<div id="runtime-error" class="notice notice-error hidden"></div>
+<section class="panel capture-panel">
+  <div class="panel-heading"><div><h2>Capture Source</h2><p>Choose the data source before starting.</p></div></div>
+  <div class="capture-form">
+    <label class="field-label" for="mode-select">MODE<select id="mode-select"><option value="DEMO">DEMO — generated test traffic</option><option value="LIVE">LIVE — real interface traffic</option></select></label>
+    <label class="field-label" for="interface-select">NETWORK INTERFACE<select id="interface-select"><option value="">Loading interfaces…</option></select></label>
+    <button id="refresh-interfaces" class="button button-secondary">↻ Refresh</button>
+  </div>
+  <div class="notice notice-warning"><strong>Authorized monitoring only.</strong> Use LIVE capture only on networks you own or are explicitly authorized to monitor. Capture stores packet metadata only; it does not decrypt HTTPS or retain payloads.</div>
+  <div class="live-confirm-row"><label><input id="live-authorized" type="checkbox"> I confirm I am authorized to monitor the selected network.</label></div>
+</section>
+<section class="panel filter-panel">
+  <div class="panel-heading"><div><h2>Captured Packets</h2><p id="packet-count">0 records</p></div><button id="clear-filters" class="button button-quiet">Clear filters</button></div>
+  <form id="packet-filters" class="filter-form">
+    <label class="field-label">IP ADDRESS<input name="ip" type="text" placeholder="e.g. 192.168.1.10" maxlength="45"></label>
+    <label class="field-label">PORT<input name="port" type="number" min="1" max="65535" placeholder="Any"></label>
+    <label class="field-label">PROTOCOL<select name="protocol"><option value="">All protocols</option><option>TCP</option><option>UDP</option><option>ICMP</option><option>DNS</option><option>HTTP</option><option>HTTPS</option><option>OTHER</option></select></label>
+    <button class="button button-primary" type="submit">Apply filters</button>
+  </form>
+  <div class="table-wrap">
+    <table><thead><tr><th>TIME</th><th>SOURCE</th><th>DESTINATION</th><th>PROTOCOL</th><th>SIZE</th><th>DIRECTION</th><th>MODE</th></tr></thead><tbody id="packet-rows"><tr><td colspan="7" class="empty-state">No packets yet. Start capture to begin.</td></tr></tbody></table>
+  </div>
+  <div class="pagination"><span id="page-label">Page 1</span><div><button id="prev-page" class="button button-secondary" disabled>← Previous</button><button id="next-page" class="button button-secondary" disabled>Next →</button></div></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/traffic.js') }}" defer></script>{% endblock %}

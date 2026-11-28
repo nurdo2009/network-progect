@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Security Alerts · NetScope{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">DETECTION & RESPONSE</p><h1>Security Alerts</h1><p class="muted">Rule-based signals from packet metadata, isolated by capture mode.</p></div><span id="alert-total" class="mode-badge">0 ALERTS</span></div>
+<div id="runtime-error" class="notice notice-error hidden"></div>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Alert History</h2><p>Cooldowns prevent duplicate alerts for the same source and rule.</p></div><button id="refresh-alerts" class="button button-secondary">↻ Refresh</button></div>
+  <div class="table-wrap"><table><thead><tr><th>TIME</th><th>LEVEL</th><th>RULE</th><th>SOURCE IP</th><th>DETAIL</th><th>MODE</th></tr></thead><tbody id="alert-rows"><tr><td colspan="6" class="empty-state">Loading alerts…</td></tr></tbody></table></div>
+</section>
+<section class="panel rules-panel">
+  <div class="panel-heading"><div><h2>Detection Rules</h2><p>Thresholds are configured in config.py and security/rules.py.</p></div></div>
+  <div class="rules-grid">
+    <div class="rule-card"><span class="severity high">HIGH</span><strong>DNS blocklist match</strong><p>Configured domain list, suspicious query frequency, and unusually long names.</p></div>
+    <div class="rule-card"><span class="severity medium">MEDIUM</span><strong>Request rate</strong><p>Repeated packets from one source within a rolling time window.</p></div>
+    <div class="rule-card"><span class="severity low">LOW</span><strong>Unusual destination port</strong><p>Destination port is outside the configured allowed-port list.</p></div>
+    <div class="rule-card"><span class="severity high">HIGH</span><strong>Connection frequency</strong><p>High TCP/UDP connection activity from one source address.</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/security.js') }}" defer></script>{% endblock %}
